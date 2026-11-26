@@ -96,6 +96,8 @@ function renderDetail() {
   }
 
   document.title = `${project.name} — Minh Vũ`;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', project.description[locale]);
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://thmvu.github.io/minh-vu-portfolio/project.html?project=${encodeURIComponent(project.id)}`);
   const prev = projects[(idx - 1 + projects.length) % projects.length];
   const next = projects[(idx + 1) % projects.length];
 
@@ -226,6 +228,10 @@ function renderDetail() {
 
 function translate() {
   document.documentElement.lang = locale;
+  if (!document.getElementById('project-detail')) {
+    document.title = t().siteTitle;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t().siteDescription);
+  }
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const value = t()[el.dataset.i18n];
     if (value) el.textContent = value;
@@ -314,10 +320,13 @@ if (sections.length && navigation) {
   sections.forEach(s => spy.observe(s));
 }
 
-// Fallback for browsers without CSS Scroll-Driven Animations
-if (!window.CSS?.supports?.('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) {
+// Fallback for browsers without CSS Scroll-Driven Animations or when reduced motion disables them
+const supportsScrollTimeline = Boolean(window.CSS?.supports?.('(animation-timeline: scroll()) and (animation-range: 0% 100%)'));
+const reducedMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+{
   const header = document.getElementById('site-header');
   const bar = document.querySelector('.scroll-progress');
+  let scrollFallbackActive = false;
   const onScroll = () => {
     const y = window.scrollY || 0;
     header?.toggleAttribute('data-scrolled', y > 24);
@@ -326,8 +335,21 @@ if (!window.CSS?.supports?.('(animation-timeline: scroll()) and (animation-range
       bar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max)).toFixed(4)})`;
     }
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  const syncScrollFallback = () => {
+    const needsFallback = !supportsScrollTimeline || reducedMotionQuery.matches;
+    if (needsFallback && !scrollFallbackActive) {
+      scrollFallbackActive = true;
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    } else if (!needsFallback && scrollFallbackActive) {
+      scrollFallbackActive = false;
+      window.removeEventListener('scroll', onScroll);
+      header?.removeAttribute('data-scrolled');
+      if (bar) bar.style.transform = '';
+    }
+  };
+  syncScrollFallback();
+  reducedMotionQuery.addEventListener('change', syncScrollFallback);
 }
 
 translate();

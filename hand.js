@@ -11,11 +11,12 @@ export function mountHand(stage, labels) {
   const compact = matchMedia('(max-width: 600px)');
 
   let gl, program, buffer, lineBuffer, jointBuffer, jointIndexBuffer;
-  let frame = 0, visible = true, paused = reduced.matches;
+  let frame = 0, visible = true, paused = reduced.matches, optedIn = false;
   let initialized = false, destroyed = false, lost = false;
   let last = 0, lastHud = 0, time = 0;
   let targetX = 0, targetY = 0, angleX = 0, angleY = 0, ratio = 1;
-  let activeJoint = 8;
+  let activeJoint = 8, lastKeypointText = '', lastAnglesText = '';
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
   const fallback = () => {
     stage.removeAttribute('data-ready');
@@ -29,12 +30,20 @@ export function mountHand(stage, labels) {
     if (hudKeypoint) {
       const pt = landmarks[activeJoint] || landmarks[8];
       const idx = String(activeJoint).padStart(2, '0');
-      hudKeypoint.textContent = `[${idx}] ${landmarkNames[activeJoint]} (${formatCoord(pt[0])}, ${formatCoord(pt[1])})`;
+      const nextText = `[${idx}] ${landmarkNames[activeJoint]} (${formatCoord(pt[0])}, ${formatCoord(pt[1])})`;
+      if (nextText !== lastKeypointText) {
+        hudKeypoint.textContent = nextText;
+        lastKeypointText = nextText;
+      }
     }
     if (hudAngles) {
       const yaw = Math.round((-.34 + angleY) * (180 / Math.PI));
       const pitch = Math.round((.13 + angleX) * (180 / Math.PI));
-      hudAngles.textContent = `YAW ${yaw >= 0 ? '+' : ''}${yaw}° · PITCH ${pitch >= 0 ? '+' : ''}${pitch}°`;
+      const nextAngles = `YAW ${yaw >= 0 ? '+' : ''}${yaw}° · PITCH ${pitch >= 0 ? '+' : ''}${pitch}°`;
+      if (nextAngles !== lastAnglesText) {
+        hudAngles.textContent = nextAngles;
+        lastAnglesText = nextAngles;
+      }
     }
   };
 
@@ -135,6 +144,7 @@ export function mountHand(stage, labels) {
     if (advance) {
       angleX += (targetX - angleX) * .055;
       angleY += (targetY - angleY) * .055;
+      syncHud();
     }
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -266,7 +276,7 @@ export function mountHand(stage, labels) {
   }
 
   const pointer = e => {
-    if (paused || reduced.matches) return;
+    if (paused || (reduced.matches && !optedIn)) return;
     const r = stage.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width;
     const ny = (e.clientY - r.top) / r.height;
@@ -294,8 +304,8 @@ export function mountHand(stage, labels) {
   const keyboard = e => {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
     e.preventDefault();
-    targetY += e.key === 'ArrowLeft' ? -.12 : e.key === 'ArrowRight' ? .12 : 0;
-    targetX += e.key === 'ArrowUp' ? -.1 : e.key === 'ArrowDown' ? .1 : 0;
+    targetY = clamp(targetY + (e.key === 'ArrowLeft' ? -.12 : e.key === 'ArrowRight' ? .12 : 0), -.85, .85);
+    targetX = clamp(targetX + (e.key === 'ArrowUp' ? -.1 : e.key === 'ArrowDown' ? .1 : 0), -.55, .55);
     angleX = paused ? targetX : angleX;
     angleY = paused ? targetY : angleY;
     syncHud();
@@ -304,11 +314,25 @@ export function mountHand(stage, labels) {
 
   const toggle = () => { paused = !paused; updateLabels(); schedule(); };
   const resetView = () => { targetX = targetY = angleX = angleY = time = 0; activeJoint = 8; syncHud(); render(false); };
-  const start = () => { if (init()) { paused = false; updateLabels(); schedule(); } };
+  const start = () => { if (init()) { optedIn = true; paused = false; updateLabels(); schedule(); } };
   const contextLost = e => { e.preventDefault(); lost = true; initialized = false; fallback(); };
   const restored = () => { lost = false; initialized = false; init(); };
   const visibility = () => schedule();
-  const preference = () => { paused = reduced.matches; updateLabels(); schedule(); };
+  const preference = () => {
+    if (reduced.matches) {
+      optedIn = false;
+      paused = true;
+      updateLabels();
+      schedule();
+    } else {
+      paused = false;
+      if (!initialized && !compact.matches) init();
+      else {
+        updateLabels();
+        schedule();
+      }
+    }
+  };
 
   stage.addEventListener('pointermove', pointer);
   stage.addEventListener('pointerleave', leave);

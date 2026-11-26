@@ -5,6 +5,8 @@ export function readLocale(storage) {
 
 export const translations = {
   vi: {
+    siteTitle: 'Minh Vũ — AI, Machine Learning & Computer Vision',
+    siteDescription: 'Portfolio kỹ thuật của Từ Hữu Minh Vũ: thị giác máy tính, học máy, nghiên cứu AI Agent và hệ thống phần mềm thực tế.',
     navWork: 'Dự án AI',
     navEngineering: 'Phần mềm',
     navAbout: 'Về mình',
@@ -80,6 +82,8 @@ export const translations = {
     closeMenu: 'Đóng điều hướng'
   },
   en: {
+    siteTitle: 'Minh Vũ — AI, Machine Learning & Computer Vision Portfolio',
+    siteDescription: 'Technical portfolio of Từ Hữu Minh Vũ: computer vision, machine learning, AI agent research, and full-stack software systems.',
     navWork: 'AI Work',
     navEngineering: 'Software',
     navAbout: 'About',

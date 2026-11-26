@@ -352,6 +352,10 @@ h1 {
   background: var(--surface-raised);
   border-color: var(--accent);
 }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-1px); }
+}
+.btn:active { transform: translateY(1px) scale(.985); }
 .arrow { font-size: 18px; line-height: 1; }
 .hero-note {
   font-size: 13px;
@@ -558,7 +562,6 @@ h2 {
 .filters {
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: balance;
   gap: 10px;
   margin-block: 44px 36px;
 }
@@ -762,7 +765,6 @@ h2 {
 .card-metrics {
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: balance;
   gap: 8px;
   margin-block-start: 2px;
 }
@@ -789,7 +791,6 @@ h2 {
 .tags {
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: balance;
   gap: 6px 10px;
   color: #93abc7;
   font-size: 12px;
@@ -941,7 +942,6 @@ h2 {
 .tool-items {
   display: flex;
   flex-wrap: wrap;
-  flex-wrap: balance;
   gap: 10px;
   margin-block-start: 14px;
 }
@@ -1409,6 +1409,7 @@ h2 {
   .project-art .project-scan {
     animation: none !important;
   }
+  .site-header::before,
   .btn,
   .filter,
   .project-card,
@@ -1427,6 +1428,8 @@ h2 {
   ::view-transition-new(*) {
     animation: none !important;
   }
+  .btn:hover,
+  .btn:active,
   .project-card:hover,
   .project-card:hover .project-art > img,
   .software-card:hover,

@@ -49,6 +49,7 @@ try {
   await check('language persists, rich case study tables/pipelines and credits stay accurate', async () => {
     await page.locator('#language').click();
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    assert.match(await page.title(), /Portfolio/);
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
 
@@ -81,8 +82,12 @@ try {
     await page.locator('#motion-toggle').click();
     assert.match(await page.locator('#motion-toggle').getAttribute('aria-label'), /Bật/);
     await page.locator('#hand-stage').focus();
+    const initialAngles = await page.locator('#hud-angles').innerText();
     await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(160);
+    assert.notEqual(await page.locator('#hud-angles').innerText(), initialAngles);
     await page.locator('#reset-camera').click();
+    assert.equal(await page.locator('#hud-angles').innerText(), initialAngles);
     await page.locator('#motion-toggle').click();
     assert.match(await page.locator('#motion-toggle').getAttribute('aria-label'), /Dừng/);
   });
@@ -146,13 +151,31 @@ try {
     assert.equal(bounds.overflow, false);
   });
 
-  await check('reduced motion preserves a visible static hand', async () => {
-    const context = await browser.newContext({ reducedMotion: 'reduce' });
+  await check('reduced motion preserves a visible static hand, sticky header backdrop, and opt-in 3D', async () => {
+    const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
     const p = await context.newPage();
     await p.goto(base);
     await p.locator('#hand-stage[data-fallback]').waitFor();
     assert.equal(await p.locator('.hand-poster').isVisible(), true);
     assert.equal(await p.locator('#activate-3d').isVisible(), true);
+    await p.evaluate(() => new Promise(resolve => {
+      window.scrollTo(0, 500);
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    }));
+    await p.locator('#site-header[data-scrolled]').waitFor();
+    const headerOpacity = await p.evaluate(() => getComputedStyle(document.querySelector('#site-header'), '::before').opacity);
+    assert.equal(headerOpacity, '1');
+    await p.evaluate(() => new Promise(resolve => {
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    }));
+    await p.locator('#activate-3d').click();
+    await p.locator('#hand-stage[data-ready]').waitFor();
+    const box = await p.locator('#hand-stage').boundingBox();
+    const beforeMove = await p.locator('#hud-angles').innerText();
+    await p.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.25);
+    await p.waitForTimeout(220);
+    assert.notEqual(await p.locator('#hud-angles').innerText(), beforeMove);
     await context.close();
   });
 
