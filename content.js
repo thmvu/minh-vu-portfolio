@@ -22,7 +22,7 @@ export const translations = {
     handLabel: 'Di chuột hoặc dùng phím mũi tên để xoay không gian 21 khớp bàn tay.',
     handMeta: '21 landmarks / MediaPipe topology',
     hudMode: 'Mô phỏng đám mây điểm 3D',
-    statProjects: '7 dự án AI / ML / CV',
+    statProjects: '8 dự án AI / ML / CV',
     statSoftware: '3 hệ thống Full-stack & App',
     pause: 'Dừng chuyển động',
     resume: 'Bật chuyển động',
@@ -38,6 +38,9 @@ export const translations = {
     featuredBadge: 'Hệ thống tiêu biểu',
     viewProject: 'Xem hồ sơ kỹ thuật',
     source: 'Xem mã nguồn',
+    liveDemo: 'Xem bản chạy thật',
+    backendRepo: 'Mã nguồn Backend',
+    frontendRepo: 'Mã nguồn Frontend',
     engLabel: 'Software & Full-Stack Engineering',
     engTitle: 'Nền tảng phần mềm đứng sau mô hình.',
     engIntro: 'Để đưa mô hình ra khỏi notebook cần kiến trúc phần mềm vững. Đây là các ứng dụng web phân quyền, desktop kết nối cloud database và di động đa ngôn ngữ mình phát triển trên GitHub.',
@@ -99,7 +102,7 @@ export const translations = {
     handLabel: 'Move pointer or use arrow keys to inspect the 21-joint hand topology.',
     handMeta: '21 landmarks / MediaPipe topology',
     hudMode: '3D point-cloud study',
-    statProjects: '7 AI / ML / CV systems',
+    statProjects: '8 AI / ML / CV systems',
     statSoftware: '3 Full-stack & App systems',
     pause: 'Pause motion',
     resume: 'Play motion',
@@ -115,6 +118,9 @@ export const translations = {
     featuredBadge: 'Featured system',
     viewProject: 'Read case study',
     source: 'View source',
+    liveDemo: 'Open live demo',
+    backendRepo: 'Backend repo',
+    frontendRepo: 'Frontend repo',
     engLabel: 'Software & Full-Stack Engineering',
     engTitle: 'Software foundations behind the models.',
     engIntro: 'Taking models out of notebooks requires solid application engineering. Below are role-based web platforms, cloud-backed desktop software, and bilingual mobile apps from my GitHub.',
@@ -230,6 +236,78 @@ export const projects = [
     artifacts: text(
       'Mã nguồn Web App (React + FastAPI) và Streamlit app, script tự động cấu hình CUDA 12.6 / smoke test (check_environment.py), logic hình học bắt lỗi và cơ chế xuất bằng chứng tự động.',
       'Full React + FastAPI and Streamlit source code, automated CUDA 12.6 setup and smoke-test scripts, geometric violation modules, and automated evidence exporters.'
+    )
+  },
+  {
+    id: 'querypilot',
+    category: 'ai',
+    year: '2026',
+    name: 'QueryPilot (Text-to-SQL Agent)',
+    repo: 'thanhpro82/QueryPilot-BE',
+    extraRepos: [
+      { label: 'frontendRepo', repo: 'thanhpro82/QueryPilot-FE' }
+    ],
+    liveUrl: 'https://query-pilot-fe.vercel.app',
+    visual: 'querypilot',
+    tags: ['FastAPI', 'LangGraph', 'SQLGlot', 'BigQuery', 'Supabase pgvector', 'Next.js 16'],
+    cardMetrics: [
+      text('Tech Lead & Core BE · Nhóm 4 người', 'Tech Lead & Core BE · 4-person team'),
+      text('EX 83.6% · Consistency@3 90.6%', 'EX 83.6% · Consistency@3 90.6%'),
+      text('4 lớp Guardrails · BigQuery HITL', '4-layer Guardrails · BigQuery HITL')
+    ],
+    title: text('Hỏi dữ liệu bằng tiếng Việt, thực thi an toàn trên BigQuery.', 'Self-service Vietnamese Text-to-SQL agent with cost-gated BigQuery HITL.'),
+    description: text(
+      'Hệ thống AI Agent Self-Service Analytics (dự án nhóm 4 thành viên) cho phép đặt câu hỏi tiếng Việt tự nhiên, tự lập kế hoạch, truy xuất pgvector RAG, kiểm tra SQLGlot AST, duyệt chi phí HITL trên BigQuery (>3,2 triệu dòng) và trả bảng + biểu đồ + nhận định.',
+      'A 4-person Self-Service Analytics AI Agent turning Vietnamese business questions into policy-checked BigQuery SQL (>3.2M rows) via LangGraph, pgvector RAG, SQLGlot AST guardrails, and cost-gated HITL approval.'
+    ),
+    overview: text(
+      'Giúp người dùng nghiệp vụ (Analyst) tự khai thác kho dữ liệu TheLook E-Commerce trên Google BigQuery (7 bảng, >3,2 triệu dòng) bằng tiếng Việt mà không lo rò rỉ dữ liệu nhạy cảm hay quét quá hạn mức chi phí, đồng thời cung cấp cổng quản trị Admin toàn diện (Schema, Ngưỡng chi phí, Nhật ký, Tài khoản và Duyệt mẫu AI tự học).',
+      'Enable business Analysts to query Google BigQuery’s TheLook E-Commerce warehouse (7 tables, >3.2M rows) in natural Vietnamese without risking PII exposure or runaway scan bills, paired with an Admin console for Schema, Cost Thresholds, Audit Logs, Users, and Self-Learning Few-Shot Review.'
+    ),
+    approach: text(
+      'Xây dựng kiến trúc tách rời Backend (FastAPI + LangGraph + SQLGlot + Supabase Postgres/pgvector trên Render) và Frontend (Next.js 16 + React 19 + Recharts + Supabase Auth trên Vercel). Mỗi lượt hỏi đi qua đồ thị LangGraph có 4 lớp phòng thủ, tự sửa lỗi SQL tối đa 2 vòng cho lỗi hợp lệ, kiểm soát chi phí bằng BigQuery dry_run và khôi phục job bất biến theo job_id.',
+      'Separates a FastAPI/LangGraph/SQLGlot backend on Render (backed by Supabase Postgres/pgvector and BigQuery) from a Next.js 16 + Recharts frontend on Vercel. Every query flows through a 4-layer guardrail graph with bounded SQL self-correction (max 2 retries), BigQuery dry_run HITL cost gates, and idempotent job_id recovery.'
+    ),
+    engineering: [
+      text('4 lớp phòng thủ & cổng duyệt HITL theo BigQuery dry_run: kết hợp Gateway Prompt Shields, Planner Guardrail, bộ kiểm tra SQLGlot AST chỉ đọc (chặn PII, giá vốn, DML/DDL và nguồn ngoài) và cơ chế phân luồng chi phí (<50 MiB tự sẵn sàng, 50–200 MiB bắt buộc chủ phiên duyệt, >200 MiB chặn cứng) — chặn 10/10 ca bảo mật OWASP LLM Top 10 trong UAT.', '4-layer guardrails & BigQuery dry_run HITL gating: combines Gateway Prompt Shields, Planner Guardrail, read-only SQLGlot AST lineage checks (blocking PII, cost columns, DML/DDL), and cost tiers (<50 MiB ready, 50–200 MiB owner HITL approval, >200 MiB blocked) — stopping 10/10 OWASP LLM Top 10 UAT cases.'),
+      text('Vòng tự sửa SQL có kiểm soát (tối đa 2 lượt) & vận hành chịu lỗi: trong 22 ca SQL hỏng cố ý, SQLGlot chuẩn hóa 2 ca, model sửa thành công 15/15 ca hợp lệ ngay vòng đầu và 5/5 ca vi phạm quyền dừng ngay với ACCESS_DENIED; bài kiểm thử chịu tải 60 lượt × 5 execute đồng thời đạt 60/60 đúng kết quả và 0 job BigQuery trùng lặp.', 'Bounded SQL self-correction (max 2 retries) & fault-tolerant execution: across 22 broken-SQL fixtures, SQLGlot normalized 2, the model repaired 15/15 eligible errors on attempt 1, and 5/5 policy violations halted with ACCESS_DENIED; stress testing 60 × 5 concurrent executes yielded 60/60 accurate results with zero duplicate BigQuery jobs.'),
+      text('Tối ưu chi phí & quan sát từng bước: chuẩn hóa system prompt đưa tỷ lệ Prompt Cache đạt 97% token đầu vào, ghi nhận token/độ trễ từng bước (p50 toàn luồng 18,4 giây) trên Nhật ký Admin và xây dựng luồng Few-shot tự học có Admin duyệt/bật-tắt 1 chạm (migration 001 → 009, 852 pytest BE).', 'Cost optimization & step-level observability: stabilized system prompts for 97% input prompt-cache hits, logged per-step token/latency telemetry (end-to-end p50 18.4 s) in Admin Logs, and shipped Admin-approved self-learning few-shot management (migrations 001–009, 852 backend pytest tests).')
+    ],
+    metrics: [
+      { value: '83.6%', label: text('EX trên 110 câu hỏi tiếng Việt', 'EX across 110 Vietnamese queries') },
+      { value: '90.6%', label: text('Consistency@3 · Faithfulness 0.986', 'Consistency@3 · Faithfulness 0.986') },
+      { value: '15/15', label: text('Tự sửa SQL thành công vòng đầu', 'Eligible SQL errors fixed (1st try)') },
+      { value: '852 Tests', label: text('Pytest BE · 10/10 OWASP chặn đúng', 'BE pytest · 10/10 OWASP blocked') }
+    ],
+    pipeline: [
+      { step: '01', name: text('Planner & pgvector RAG', 'Planner & pgvector RAG'), detail: text('Hiểu câu hỏi tiếng Việt (hỏi lại ≤2 vòng) và truy xuất 85 cột schema + 41 ví dụ few-shot.', 'Interpret Vietnamese queries (≤2 clarifications) and retrieve 85 schema items + 41 verified few-shots.') },
+      { step: '02', name: text('SQL Gen & SQLGlot Policy', 'SQL Gen & SQLGlot Policy'), detail: text('Sinh GoogleSQL (97% cache) và duyệt AST chặn PII, giá vốn, lệnh ghi hoặc cột bị Admin tắt.', 'Generate GoogleSQL (97% cache) and enforce AST checks blocking PII, cost columns, writes, or disabled fields.') },
+      { step: '03', name: text('Self-Repair & BigQuery HITL', 'Self-Repair & BigQuery HITL'), detail: text('Tự sửa lỗi SQL tối đa 2 lần, đo dry_run phân luồng <50 / 50–200 / >200 MiB trước khi chạy.', 'Self-correct eligible SQL errors (≤2×) and dry_run gate queries across <50 / 50–200 / >200 MiB tiers.') },
+      { step: '04', name: text('Execution, Charts & Admin', 'Execution, Charts & Admin'), detail: text('Chạy BigQuery bất biến theo job_id, vẽ biểu đồ Recharts, xuất CSV và duyệt mẫu tự học.', 'Run idempotent BigQuery jobs, render Recharts + Vietnamese insight, export CSV, and review new few-shots.') }
+    ],
+    table: {
+      caption: text('Kết quả kiểm định chính thức từ QueryPilot-BE (110 câu hỏi tiếng Việt × 3 lượt, UAT online & bảo mật)', 'Verified benchmarks from QueryPilot-BE (110 Vietnamese queries × 3 runs, online UAT & safety)'),
+      headers: [text('Hạng mục đánh giá', 'Evaluation Dimension'), text('Kết quả đo thực tế', 'Verified Result'), text('Ghi chú kiểm định', 'Audit Note')],
+      rows: [
+        ['Benchmark EX (Fixed Prompt)', '60.9% → 80.0% (+19.1 pp)', text('660/660 lượt: thêm 3 ví dụ pgvector RAG, McNemar p = 0.00002', '660/660 runs: +3 pgvector RAG examples, McNemar p = 0.00002')],
+        ['Product Prompt EX & Stability', 'EX 83.6% · Consistency@3 90.6%', text('92/110 đúng (KTC 95% 75.6–89.4%), Faithfulness 0.986 (570/579 ý)', '92/110 exact (95% CI 75.6–89.4%), Faithfulness 0.986 (570/579 claims)')],
+        ['SQL Self-Correction (#61)', '15/15 sửa vòng 1 · 5/5 chặn cấm', text('22 ca hỏng cố ý: 2 ca SQLGlot chuẩn hóa, 0 ca vi phạm được sửa lọt', '22 broken-SQL cases: 2 AST-normalized, 0 policy violations repaired')],
+        ['Safety, E2E & Stress Test', '10/10 OWASP · 45/45 E2E · 60/60 Stress', text('852 pytest BE sạch ruff; 0 job BigQuery trùng khi gọi execute đồng thời', '852 BE pytest & ruff clean; 0 duplicate BigQuery jobs under concurrency')]
+      ]
+    },
+    repoTree: [
+      { path: 'QueryPilot-BE / src/querypilot/query_plan.py & sql_repair.py', desc: text('Đồ thị LangGraph lập kế hoạch, hỏi lại đa lượt, sinh SQL và vòng tự sửa lỗi tối đa 2 lần', 'LangGraph planner, multi-turn clarification, SQL generation, and bounded 2-retry self-repair') },
+      { path: 'QueryPilot-BE / src/querypilot/sql_policy.py & warehouse.py', desc: text('Bộ kiểm tra SQLGlot AST chống PII/DML, BigQuery dry_run HITL và phục hồi job theo job_id', 'SQLGlot AST read-only/PII policy, BigQuery dry_run HITL gating, and idempotent job recovery') },
+      { path: 'QueryPilot-BE / src/querypilot/admin_api.py, few_shot.py & step_metrics.py', desc: text('API quản trị Schema/Settings/Logs/Users, luồng duyệt mẫu tự học và đo token/độ trễ từng bước', 'Admin Schema/Settings/Logs/Users APIs, self-learning few-shot approval, and step telemetry') },
+      { path: 'QueryPilot-FE / src/app & components/', desc: text('Ứng dụng Next.js 16 + Recharts + Supabase Auth (chat HITL, tải CSV, trang Admin & phân trang nhật ký)', 'Next.js 16 + Recharts + Supabase Auth app (HITL chat, CSV export, Admin views & log pagination)') }
+    ],
+    role: text(
+      'Dự án hợp tác nhóm 4 thành viên (repo thuộc @thanhpro82). Mình đảm nhận vai trò Tech Lead, DevOps & Core Backend Developer (161 commit BE, 12 commit FE): thiết kế kiến trúc/ADR và hợp đồng REST/SSE + an toàn HITL; xây dựng FastAPI + LangGraph, SQLGlot AST policy, tầng thực thi/khôi phục BigQuery, vòng tự sửa SQL, API Admin (Schema/Settings/Logs/Users/Duyệt mẫu), đo lường từng bước & tối ưu Prompt Caching; đóng góp giao diện Admin Users/Logs trên FE và review PR. Đồng đội: Nguyễn Tuấn Thành (@thanhpro82 — PM & hạ tầng Supabase), Lê Ngọc Hân (@Nghanle05 — BA & Lead Frontend QueryPilot-FE), Vũ Thị Ngọc Mai (@meo225 — QA Lead, BigQuery Data, pgvector RAG & Benchmark 110 câu).',
+      '4-person collaborative project hosted under @thanhpro82. Served as Tech Lead, DevOps & Core Backend Developer (161 BE commits, 12 FE commits): authored architecture/ADRs and REST/SSE + HITL safety contracts; built FastAPI + LangGraph orchestration, SQLGlot AST policy, idempotent BigQuery execution/recovery, SQL self-correction, Admin APIs (Schema/Settings/Logs/Users/Few-Shot Review), step telemetry, and prompt-caching optimization; contributed Admin Users/Logs UI on FE and led PR reviews. Teammates: Nguyễn Tuấn Thành (@thanhpro82 — PM & Supabase infra), Lê Ngọc Hân (@Nghanle05 — BA & Lead Frontend on QueryPilot-FE), Vũ Thị Ngọc Mai (@meo225 — QA Lead, BigQuery Data, pgvector RAG & 110-query Evaluation).'
+    ),
+    artifacts: text(
+      'Bản chạy trực tuyến trên Vercel (FE) + Render (BE), 2 repository công khai (QueryPilot-BE & QueryPilot-FE), 9 migration PostgreSQL/pgvector, bộ 852 unit/integration test và báo cáo benchmark 110 câu (eval/results/report.md). Báo cáo ghi nhận trung thực EX 83,6% vẫn còn thấp hơn mục tiêu 85% (đa số lệch do trả thêm cột hạng) và nhóm chủ động bỏ tầng dbt để giữ kiến trúc gọn trong kế hoạch 18 ngày.',
+      'Live deployment on Vercel (FE) + Render (BE), two public repositories (QueryPilot-BE & QueryPilot-FE), 9 Postgres/pgvector migrations, 852 backend tests, and the 110-query benchmark report (eval/results/report.md). Candidly reports that 83.6% EX sits just shy of the 85% target (mostly extra rank columns) and that dbt was intentionally replaced by Business Glossary v1.3 + 41 verified few-shot examples within the 18-day delivery plan.'
     )
   },
   {

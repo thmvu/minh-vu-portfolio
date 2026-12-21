@@ -34,14 +34,15 @@ try {
   await page.goto(base);
   await page.locator('.project-card').last().waitFor();
 
-  await check('all 7 AI/ML/CV projects and 3 software systems render, filters restore library', async () => {
-    assert.equal(await page.locator('.project-card').count(), 7);
-    assert.equal(await page.locator('.project-card--featured').count(), 1);
+  await check('all 8 AI/ML/CV projects and 3 software systems render, filters restore library', async () => {
+    assert.equal(await page.locator('.project-card').count(), 8);
+    assert.equal(await page.locator('.project-card--featured').count(), 0);
     assert.equal(await page.locator('.software-card').count(), 3);
-    for (const [filter, count] of [['cv', 3], ['ml', 2], ['ai', 2], ['all', 7]]) {
+    for (const [filter, count, featured] of [['cv', 3, 1], ['ml', 2, 0], ['ai', 3, 1], ['all', 8, 0]]) {
       await page.locator(`[data-filter="${filter}"]`).click();
       await page.waitForTimeout(120);
       assert.equal(await page.locator('.project-card').count(), count);
+      assert.equal(await page.locator('.project-card--featured').count(), featured);
       assert.equal(await page.locator(`[data-filter="${filter}"]`).getAttribute('aria-pressed'), 'true');
     }
   });
@@ -52,6 +53,18 @@ try {
     assert.match(await page.title(), /Portfolio/);
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+
+    await page.goto(`${base}/project.html?project=querypilot`);
+    await page.locator('.project-text').waitFor();
+    assert.match(await page.locator('.project-text').innerText(), /Tech Lead, DevOps & Core Backend Developer/);
+    const qpLinks = await page.locator('.project-aside a').evaluateAll(els => els.map(e => e.getAttribute('href')));
+    assert.deepEqual(qpLinks, [
+      'https://query-pilot-fe.vercel.app',
+      'https://github.com/thanhpro82/QueryPilot-BE',
+      'https://github.com/thanhpro82/QueryPilot-FE'
+    ]);
+    assert.equal(await page.locator('.pipeline-step').count(), 4);
+    assert.equal(await page.locator('.case-metric').count(), 4);
 
     await page.goto(`${base}/project.html?project=vsl`);
     await page.locator('.project-text').waitFor();
@@ -192,7 +205,7 @@ try {
     await p.locator('#hand-stage[data-fallback]').waitFor();
     assert.equal(await p.locator('.hand-poster').isVisible(), true);
     await p.locator('#activate-3d').click();
-    assert.equal(await p.locator('.project-card').count(), 7);
+    assert.equal(await p.locator('.project-card').count(), 8);
     await context.close();
   });
 
@@ -226,7 +239,7 @@ try {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const p = await context.newPage();
     await p.goto(base);
-    assert.equal(await p.locator('.source-list a').count(), 7);
+    assert.equal(await p.locator('.source-list a').count(), 8);
     assert.equal(await p.locator('.hand-poster').isVisible(), true);
     assert.ok(await p.locator('h1').innerText());
     await context.close();

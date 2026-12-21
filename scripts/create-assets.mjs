@@ -299,7 +299,52 @@ rules += `<rect x="32" y="424" width="696" height="34" rx="6" fill="#0b1424" str
   ${txt(48, 445, 'RULE MINING: 7,043 Customers × 42 Boolean Items → 11,604 Frequent Itemsets → 261 Non-Redundant Rules (Churn=Yes)', 11, '#9ab2ce')}`;
 await writeFile('assets/projects/rules.svg', svg(rules, '#0e172a', 'rules'));
 
-// 8. HAND POSTER (Same deterministic geometry as WebGL + 21 MediaPipe landmark rings & callouts)
+// 8. QUERYPILOT (thanhpro82/QueryPilot-BE + QueryPilot-FE — LangGraph Text-to-SQL Agent + SQLGlot AST + BigQuery HITL)
+let qp = grid(38, '#192c44', '.35');
+qp += `<rect x="28" y="88" width="380" height="322" rx="10" fill="#0d1a2c" stroke="#284466"/>`;
+qp += txt(46, 115, 'LangGraph Agent & 4-Layer Guardrails', 13, '#e6f1ff', 'font-weight="600"');
+qp += txt(46, 133, 'Vietnamese NL → BigQuery TheLook (7 tables · 3.2M+ rows)', 11, '#8ba5c4');
+qp += pill(46, 148, 344, 48, '1 · Planner + pgvector RAG (1536d)', '85 schema rows · 41 BA-verified few-shot examples', '#7dd3fc');
+qp += pill(46, 206, 344, 48, '2 · SQL Gen + SQLGlot AST Policy', 'Read-only SELECT · blocks PII, cost & DML/DDL', '#5eead4');
+qp += pill(46, 264, 344, 48, '3 · Self-Repair (≤2×) & BigQuery dry_run', '15/15 eligible fixed (1st try) · 5/5 policy stopped', '#a6d2ff');
+qp += `<rect x="46" y="324" width="108" height="72" rx="6" fill="#0f2536" stroke="#2a5968"/>
+  ${txt(58, 345, '< 50 MiB', 11, '#5eead4', 'font-weight="600"')}
+  ${txt(58, 363, 'Auto-ready', 10.5, '#d6e8ff')}
+  ${txt(58, 381, 'Execute BQ', 10, '#8ba5c4')}
+  <rect x="164" y="324" width="110" height="72" rx="6" fill="#17243b" stroke="#476691"/>
+  ${txt(175, 345, '50–200 MiB', 11, '#a6d2ff', 'font-weight="600"')}
+  ${txt(175, 363, 'HITL Gate', 10.5, '#d6e8ff')}
+  ${txt(175, 381, 'Owner approve', 10, '#8ba5c4')}
+  <rect x="284" y="324" width="106" height="72" rx="6" fill="#231626" stroke="#853b52"/>
+  ${txt(295, 345, '> 200 MiB', 11, '#fb7185', 'font-weight="600"')}
+  ${txt(295, 363, 'Hard Block', 10.5, '#ffe4e6')}
+  ${txt(295, 381, 'COST_LIMIT', 10, '#d8a6b5')}`;
+
+// Right panel: 110-Query Evaluation & Production Metrics
+qp += `<rect x="424" y="88" width="308" height="322" rx="10" fill="#0d1a2c" stroke="#284466"/>`;
+qp += txt(442, 115, 'Benchmark · 110 VI Queries × 3 Runs', 13, '#e6f1ff', 'font-weight="600"');
+qp += txt(442, 133, 'Azure:gpt-5.6-luna · McNemar p = 0.00002', 11, '#8ba5c4');
+const qpBars = [
+  ['Product Prompt', '83.6%', 224, '#5eead4'],
+  ['Full + 3 Few-shot', '80.0%', 214, '#7dd3fc'],
+  ['Full (No Few-shot)', '60.9%', 163, '#475569']
+];
+qpBars.forEach(([label, pct, bw, col], idx) => {
+  const y = 152 + idx * 42;
+  qp += `
+    ${txt(442, y + 12, label, 11, idx === 0 ? '#5eead4' : '#cfe2f7', idx === 0 ? 'font-weight="600"' : '')}
+    ${txt(712, y + 12, pct, 11, idx === 0 ? '#5eead4' : '#a6d2ff', 'text-anchor="end" font-weight="600"')}
+    <rect x="442" y="${y + 18}" width="270" height="12" rx="4" fill="#081220" stroke="#1e334d"/>
+    <rect x="442" y="${y + 18}" width="${bw}" height="12" rx="4" fill="${col}" opacity="${idx === 0 ? '.92' : '.72'}"/>
+  `;
+});
+qp += pill(442, 282, 270, 50, 'Consistency@3: 90.6% · Faith: 0.986', '97% prompt cache · 852 pytest passing', '#5eead4');
+qp += pill(442, 342, 270, 52, 'OWASP 10/10 · Live Online Demo', 'Vercel (Next.js 16) + Render (FastAPI)', '#7dd3fc');
+qp += `<rect x="28" y="424" width="704" height="34" rx="6" fill="#0a1423" stroke="#223650"/>
+  ${txt(44, 445, 'STACK: Next.js 16 + Recharts (FE)  ⇄  FastAPI + LangGraph + SQLGlot (BE)  ⇄  Supabase pgvector & BigQuery', 11, '#9ab2ce')}`;
+await writeFile('assets/projects/querypilot.svg', svg(qp, '#0c1628', 'qp'));
+
+// 9. HAND POSTER (Same deterministic geometry as WebGL + 21 MediaPipe landmark rings & callouts)
 function project(p) {
   const ay = -.34, ax = .13, a = -.13;
   let x = p[0] * Math.cos(ay) + p[2] * Math.sin(ay), z = -p[0] * Math.sin(ay) + p[2] * Math.cos(ay);
@@ -336,4 +381,4 @@ for (const [idx, dx, dy] of [[0, 16, 6], [4, -92, -6], [8, -94, -8], [12, 14, -8
 }
 
 await writeFile('assets/hand-poster.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="820" viewBox="0 0 760 820">${hand}</svg>`);
-console.log('Generated 7 dark-mode technical SVG blueprints and upgraded 21-landmark hand poster.');
+console.log('Generated 8 dark-mode technical SVG blueprints and upgraded 21-landmark hand poster.');

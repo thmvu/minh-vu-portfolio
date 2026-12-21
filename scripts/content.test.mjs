@@ -27,11 +27,12 @@ test('both languages provide complete, nonempty content without student ID expos
   }
 });
 
-test('the primary gallery features 7 verified AI/ML/CV systems and 3 software engineering projects', () => {
-  assert.equal(projects.length, 7);
-  assert.equal(new Set(projects.map(p => p.id)).size, 7);
+test('the primary gallery features 8 verified AI/ML/CV systems and 3 software engineering projects', () => {
+  assert.equal(projects.length, 8);
+  assert.equal(new Set(projects.map(p => p.id)).size, 8);
   assert.ok(projects.every(p => ['cv', 'ml', 'ai'].includes(p.category)));
   assert.equal(projects[0].repo, 'Giamsatgiaothong2');
+  assert.ok(projects.some(p => p.repo === 'thanhpro82/QueryPilot-BE' && p.liveUrl));
   assert.ok(projects.some(p => p.repo === 'nghiencuuhocsinh'));
   for (const project of projects) {
     assert.ok(project.metrics.length === 4, `${project.id} metrics`);

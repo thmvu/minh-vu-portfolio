@@ -8,6 +8,8 @@ let filter = 'all', hand;
 const t = () => translations[locale];
 const image = project => `assets/projects/${project.visual}.svg`;
 const resolveCell = cell => (cell && typeof cell === 'object' ? cell[locale] : cell);
+const repoSlug = repo => (repo.includes('/') ? repo : `thmvu/${repo}`);
+const repoUrl = repo => `https://github.com/${repoSlug(repo)}`;
 
 function updateFilterCounts() {
   document.querySelectorAll('[data-count-for]').forEach(badge => {
@@ -52,7 +54,7 @@ function renderProjects(withTransitionNames = false) {
         </div>
         <div class="card-foot">
           <div class="tags">${project.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
-          <span class="card-repo">github/${project.repo}</span>
+          <span class="card-repo">${repoSlug(project.repo)}</span>
         </div>
       </div>`;
     return link;
@@ -110,7 +112,7 @@ function renderDetail() {
           <span aria-hidden="true">·</span>
           <span>${project.year}</span>
           <span aria-hidden="true">·</span>
-          <code>thmvu/${project.repo}</code>
+          <code>${repoSlug(project.repo)}</code>
         </div>
         <h1>${project.title[locale]}</h1>
         <p>${project.description[locale]}</p>
@@ -144,7 +146,9 @@ function renderDetail() {
           <div class="aside-card">
             <h2>${t().stack}</h2>
             <div class="tags">${project.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
-            <a class="btn btn--primary" href="https://github.com/thmvu/${project.repo}" target="_blank" rel="noopener noreferrer">${t().source} ↗</a>
+            ${project.liveUrl ? `<a class="btn btn--primary" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${t().liveDemo} ↗</a>` : ''}
+            <a class="btn ${project.liveUrl ? 'btn--ghost' : 'btn--primary'}" href="${repoUrl(project.repo)}" target="_blank" rel="noopener noreferrer">${project.extraRepos?.length ? t().backendRepo : t().source} ↗</a>
+            ${(project.extraRepos || []).map(extra => `<a class="btn btn--ghost" href="${repoUrl(extra.repo)}" target="_blank" rel="noopener noreferrer">${t()[extra.label] || extra.label} ↗</a>`).join('')}
           </div>
           <div class="aside-card">
             <h2>${t().repoMap}</h2>
@@ -205,7 +209,9 @@ function renderDetail() {
             <p>${project.artifacts[locale]}</p>
           </article>
           <div class="detail-links">
-            <a href="https://github.com/thmvu/${project.repo}" target="_blank" rel="noopener noreferrer">GitHub / ${project.repo} ↗</a>
+            ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${t().liveDemo} ↗</a>` : ''}
+            <a href="${repoUrl(project.repo)}" target="_blank" rel="noopener noreferrer">GitHub / ${repoSlug(project.repo)} ↗</a>
+            ${(project.extraRepos || []).map(extra => `<a href="${repoUrl(extra.repo)}" target="_blank" rel="noopener noreferrer">GitHub / ${repoSlug(extra.repo)} ↗</a>`).join('')}
             <a href="index.html#work">${t().back}</a>
           </div>
         </div>
