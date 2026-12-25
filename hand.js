@@ -48,11 +48,15 @@ export function mountHand(stage, labels) {
   };
 
   const updateLabels = () => {
-    play.setAttribute('aria-label', paused ? labels().resume : labels().pause);
-    play.title = paused ? labels().resume : labels().pause;
-    play.textContent = paused ? '▷' : 'Ⅱ';
-    reset.setAttribute('aria-label', labels().reset);
-    reset.title = labels().reset;
+    if (play) {
+      play.setAttribute('aria-label', paused ? labels().resume : labels().pause);
+      play.title = paused ? labels().resume : labels().pause;
+      play.textContent = paused ? '▷' : 'Ⅱ';
+    }
+    if (reset) {
+      reset.setAttribute('aria-label', labels().reset);
+      reset.title = labels().reset;
+    }
     syncHud();
   };
 
@@ -81,15 +85,15 @@ export function mountHand(stage, labels) {
       q = vec3(q.x, q.y * cos(ax) - q.z * sin(ax), q.y * sin(ax) + q.z * cos(ax));
       float a = -.13;
       q.xy = mat2(cos(a), -sin(a), sin(a), cos(a)) * q.xy;
-      q.y -= .03;
-      float size = .77;
+      q.y -= .02;
+      float size = .85;
       gl_Position = vec4(q.x * size / uAspect, q.y * size, q.z * .15, 1.0);
       vFocus = uMode > 1.5 ? (abs(aIndex - uActive) < .25 ? 1.0 : 0.0) : 0.0;
       gl_PointSize = uMode > 1.5
-        ? (8.5 + 5.5 * vFocus) * uRatio
-        : (1.65 + 1.45 * (q.z + .2)) * uRatio;
+        ? (9.5 + 6.5 * vFocus) * uRatio
+        : (1.85 + 1.55 * (q.z + .2)) * uRatio;
       vDepth = clamp(.55 + q.z, 0., 1.);
-      vBand = exp(-pow((q.y - mod(uTime * .25 + 1.4, 2.8) + 1.4) * 8., 2.));
+      vBand = exp(-pow((q.y - mod(uTime * .25 + 1.4, 2.8) + 1.4) * 7.5, 2.));
     }
   `;
 
@@ -99,21 +103,21 @@ export function mountHand(stage, labels) {
     varying float vDepth, vBand, vFocus;
     void main() {
       if (uMode > 0.5 && uMode < 1.5) {
-        gl_FragColor = vec4(vec3(.45, .74, .98), .28);
+        gl_FragColor = vec4(vec3(.59, .65, .74), .42);
         return;
       }
       float d = length(gl_PointCoord - vec2(.5));
       if (uMode > 1.5) {
-        float core = 1.0 - smoothstep(.12, .26, d);
-        float ring = smoothstep(.30, .38, d) * (1.0 - smoothstep(.42, .50, d));
-        float alpha = clamp(core * .95 + ring * (.55 + .45 * vFocus), 0., 1.);
-        vec3 jointColor = mix(vec3(.65, .85, 1.0), vec3(.38, .95, .83), vFocus);
+        float core = 1.0 - smoothstep(.13, .22, d);
+        float ring = smoothstep(.33, .38, d) * (1.0 - smoothstep(.44, .49, d));
+        float alpha = clamp(core * .98 + ring * (.48 + .52 * vFocus), 0., 1.);
+        vec3 jointColor = mix(vec3(.965, .961, .945), vec3(.345, .580, 1.0), vFocus);
         gl_FragColor = vec4(jointColor, alpha);
         return;
       }
-      float alpha = (1.0 - smoothstep(.13, .5, d)) * (.30 + vDepth * .48 + vBand * .38);
-      vec3 color = mix(vec3(.26, .49, .72), vec3(.69, .88, 1.), vDepth);
-      color = mix(color, vec3(.45, .94, .85), vBand * .35);
+      float alpha = (1.0 - smoothstep(.16, .48, d)) * (.34 + vDepth * .52 + vBand * .22);
+      vec3 color = mix(vec3(.49, .54, .63), vec3(.96, .955, .93), vDepth);
+      color = mix(color, vec3(.345, .580, 1.0), vBand * .34);
       gl_FragColor = vec4(color, alpha);
     }
   `;
@@ -124,9 +128,9 @@ export function mountHand(stage, labels) {
     const z1 = -pt[0] * Math.sin(ay) + pt[2] * Math.cos(ay);
     const y2 = pt[1] * Math.cos(ax) - z1 * Math.sin(ax);
     const rx = x1 * Math.cos(a) + y2 * Math.sin(a);
-    const ry = -x1 * Math.sin(a) + y2 * Math.cos(a) - .03;
+    const ry = -x1 * Math.sin(a) + y2 * Math.cos(a) - .02;
     const aspect = canvas.width / Math.max(1, canvas.height);
-    return [0.5 + (rx * .77 / aspect) * 0.5, 0.5 - (ry * .77) * 0.5];
+    return [0.5 + (rx * .85 / aspect) * 0.5, 0.5 - (ry * .85) * 0.5];
   }
 
   function resize() {
@@ -258,7 +262,7 @@ export function mountHand(stage, labels) {
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(landmarks.map((_, i) => i)), gl.STATIC_DRAW);
 
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       initialized = true;
       stage.removeAttribute('data-fallback');
       stage.setAttribute('data-ready', '');
@@ -275,19 +279,21 @@ export function mountHand(stage, labels) {
     }
   }
 
+  const pointerHost = stage.closest('.ts-manifest') || stage;
   const pointer = e => {
     if (paused || (reduced.matches && !optedIn)) return;
     const r = stage.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width;
-    const ny = (e.clientY - r.top) / r.height;
-    targetY = (nx - .5) * .8;
-    targetX = (ny - .5) * .45;
+    const nx = clamp((e.clientX - r.left) / Math.max(1, r.width), -0.35, 1.35);
+    const ny = clamp((e.clientY - r.top) / Math.max(1, r.height), -0.25, 1.25);
+    targetY = clamp((nx - .5) * .65, -.75, .75);
+    targetX = clamp((ny - .5) * .42, -.45, .45);
 
     if (initialized && !lost) {
+      const cnx = clamp(nx, 0, 1), cny = clamp(ny, 0, 1);
       let best = activeJoint, bestDist = Infinity;
       for (let i = 0; i < landmarks.length; i++) {
         const [px, py] = projectToNorm(landmarks[i]);
-        const d = (px - nx) ** 2 + (py - ny) ** 2;
+        const d = (px - cnx) ** 2 + (py - cny) ** 2;
         if (d < bestDist) {
           bestDist = d;
           best = i;
@@ -334,12 +340,12 @@ export function mountHand(stage, labels) {
     }
   };
 
-  stage.addEventListener('pointermove', pointer);
-  stage.addEventListener('pointerleave', leave);
+  pointerHost.addEventListener('pointermove', pointer);
+  pointerHost.addEventListener('pointerleave', leave);
   stage.addEventListener('keydown', keyboard);
-  play.addEventListener('click', toggle);
-  reset.addEventListener('click', resetView);
-  activate.addEventListener('click', start);
+  if (play) play.addEventListener('click', toggle);
+  if (reset) reset.addEventListener('click', resetView);
+  if (activate) activate.addEventListener('click', start);
   canvas.addEventListener('webglcontextlost', contextLost);
   canvas.addEventListener('webglcontextrestored', restored);
   document.addEventListener('visibilitychange', visibility);
@@ -365,12 +371,12 @@ export function mountHand(stage, labels) {
       cancelAnimationFrame(frame);
       observer.disconnect();
       resizer.disconnect();
-      stage.removeEventListener('pointermove', pointer);
-      stage.removeEventListener('pointerleave', leave);
+      pointerHost.removeEventListener('pointermove', pointer);
+      pointerHost.removeEventListener('pointerleave', leave);
       stage.removeEventListener('keydown', keyboard);
-      play.removeEventListener('click', toggle);
-      reset.removeEventListener('click', resetView);
-      activate.removeEventListener('click', start);
+      if (play) play.removeEventListener('click', toggle);
+      if (reset) reset.removeEventListener('click', resetView);
+      if (activate) activate.removeEventListener('click', start);
       canvas.removeEventListener('webglcontextlost', contextLost);
       canvas.removeEventListener('webglcontextrestored', restored);
       document.removeEventListener('visibilitychange', visibility);

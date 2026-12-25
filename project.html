@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="vi" data-type="software" data-motion data-radius="soft" data-buttons="solid">
+<html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#070d18">
+  <meta name="theme-color" content="#f6f5f1">
   <meta name="description" content="Hồ sơ kỹ thuật chi tiết các dự án AI, machine learning và computer vision của Từ Hữu Minh Vũ.">
   <meta property="og:title" content="Chi tiết dự án — Từ Hữu Minh Vũ">
   <meta property="og:description" content="Hồ sơ kỹ thuật chi tiết các dự án AI, machine learning và computer vision của Từ Hữu Minh Vũ.">
@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..100,500..700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="project-page">
@@ -27,15 +27,15 @@
   <header class="site-header" id="site-header">
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="wrap header-inner">
-      <a class="wordmark" href="index.html" aria-label="Minh Vũ">mv<span aria-hidden="true">.</span></a>
+      <a class="wordmark" href="index.html" rel="home" aria-label="Minh Vũ"><span>Minh</span><span>Vũ</span></a>
       <nav id="navigation" aria-label="Điều hướng chính">
         <a href="index.html#work" data-i18n="navWork">Dự án AI</a>
         <a href="index.html#engineering" data-i18n="navEngineering">Phần mềm</a>
         <a href="index.html#about" data-i18n="navAbout">Về mình</a>
-        <a href="index.html#contact" data-i18n="navContact">Kết nối</a>
+        <a href="index.html#contact" data-i18n="navContact">Liên hệ</a>
       </nav>
       <div class="header-actions">
-        <button class="language" id="language" type="button" aria-label="Switch to English">VI <span aria-hidden="true">/</span> EN</button>
+        <button class="language" id="language" type="button" aria-label="Switch to English">VI <span aria-hidden="true">/</span> <span lang="en">EN</span></button>
         <a class="github-icon" href="https://github.com/thmvu" target="_blank" rel="noopener noreferrer" aria-label="GitHub thmvu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.55.1.75-.24.75-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1-.68.07-.67.07-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.48-.28-5.1-1.24-5.1-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.24-5.11 5.52.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
         </a>
@@ -49,8 +49,10 @@
       <noscript>
         <h1>Hồ sơ kỹ thuật dự án AI</h1>
         <p>Đọc mã nguồn và tài liệu chi tiết trên GitHub.</p>
-        <a class="btn btn--primary" href="https://github.com/thmvu">GitHub @thmvu</a>
-        <a class="back-link" href="index.html#work">← Về thư viện dự án</a>
+        <div class="action-row">
+          <a class="ts-button" href="https://github.com/thmvu"><span>GitHub @thmvu</span></a>
+          <a class="back-link" href="index.html#work">← Về danh sách dự án</a>
+        </div>
       </noscript>
     </div>
   </main>
@@ -58,8 +60,8 @@
   <footer class="project-footer">
     <div class="wrap footer-bottom">
       <span>© 2026 Từ Hữu Minh Vũ</span>
-      <a href="index.html#contact" data-i18n="navContact">Kết nối</a>
-      <a href="https://github.com/thmvu" target="_blank" rel="noopener noreferrer">GitHub @thmvu ↗</a>
+      <a class="plain-link" href="index.html#contact" data-i18n="navContact">Liên hệ</a>
+      <a class="plain-link" href="https://github.com/thmvu" target="_blank" rel="noopener noreferrer">GitHub @thmvu</a>
     </div>
   </footer>
   <script type="module" src="app.js"></script>

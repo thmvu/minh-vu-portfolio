@@ -1,45 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480">
-  <defs>
-    <radialGradient id="glow-rules" cx="50%" cy="52%" r="58%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity=".14"/>
-      <stop offset="65%" stop-color="#1e3a5f" stop-opacity=".05"/>
-      <stop offset="100%" stop-color="#0e172a" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="panel-rules" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#132238" stop-opacity=".92"/>
-      <stop offset="100%" stop-color="#0b1524" stop-opacity=".95"/>
-    </linearGradient>
-  </defs>
-  <rect width="760" height="480" fill="#0e172a"/>
-  <rect width="760" height="480" fill="url(#glow-rules)"/>
-  <line x1="0" y1="64" x2="0" y2="480" stroke="#1d243d" opacity=".35"/><line x1="38" y1="64" x2="38" y2="480" stroke="#1d243d" opacity=".35"/><line x1="76" y1="64" x2="76" y2="480" stroke="#1d243d" opacity=".35"/><line x1="114" y1="64" x2="114" y2="480" stroke="#1d243d" opacity=".35"/><line x1="152" y1="64" x2="152" y2="480" stroke="#1d243d" opacity=".35"/><line x1="190" y1="64" x2="190" y2="480" stroke="#1d243d" opacity=".35"/><line x1="228" y1="64" x2="228" y2="480" stroke="#1d243d" opacity=".35"/><line x1="266" y1="64" x2="266" y2="480" stroke="#1d243d" opacity=".35"/><line x1="304" y1="64" x2="304" y2="480" stroke="#1d243d" opacity=".35"/><line x1="342" y1="64" x2="342" y2="480" stroke="#1d243d" opacity=".35"/><line x1="380" y1="64" x2="380" y2="480" stroke="#1d243d" opacity=".35"/><line x1="418" y1="64" x2="418" y2="480" stroke="#1d243d" opacity=".35"/><line x1="456" y1="64" x2="456" y2="480" stroke="#1d243d" opacity=".35"/><line x1="494" y1="64" x2="494" y2="480" stroke="#1d243d" opacity=".35"/><line x1="532" y1="64" x2="532" y2="480" stroke="#1d243d" opacity=".35"/><line x1="570" y1="64" x2="570" y2="480" stroke="#1d243d" opacity=".35"/><line x1="608" y1="64" x2="608" y2="480" stroke="#1d243d" opacity=".35"/><line x1="646" y1="64" x2="646" y2="480" stroke="#1d243d" opacity=".35"/><line x1="684" y1="64" x2="684" y2="480" stroke="#1d243d" opacity=".35"/><line x1="722" y1="64" x2="722" y2="480" stroke="#1d243d" opacity=".35"/><line x1="760" y1="64" x2="760" y2="480" stroke="#1d243d" opacity=".35"/><line x1="0" y1="64" x2="760" y2="64" stroke="#1d243d" opacity=".35"/><line x1="0" y1="102" x2="760" y2="102" stroke="#1d243d" opacity=".35"/><line x1="0" y1="140" x2="760" y2="140" stroke="#1d243d" opacity=".35"/><line x1="0" y1="178" x2="760" y2="178" stroke="#1d243d" opacity=".35"/><line x1="0" y1="216" x2="760" y2="216" stroke="#1d243d" opacity=".35"/><line x1="0" y1="254" x2="760" y2="254" stroke="#1d243d" opacity=".35"/><line x1="0" y1="292" x2="760" y2="292" stroke="#1d243d" opacity=".35"/><line x1="0" y1="330" x2="760" y2="330" stroke="#1d243d" opacity=".35"/><line x1="0" y1="368" x2="760" y2="368" stroke="#1d243d" opacity=".35"/><line x1="0" y1="406" x2="760" y2="406" stroke="#1d243d" opacity=".35"/><line x1="0" y1="444" x2="760" y2="444" stroke="#1d243d" opacity=".35"/><line x1="136" y1="162" x2="372" y2="262" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="none" opacity=".75"/><line x1="136" y1="262" x2="372" y2="262" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="none" opacity=".75"/><line x1="136" y1="362" x2="372" y2="262" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="none" opacity=".75"/><line x1="372" y1="262" x2="608" y2="162" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="5 4" opacity=".75"/><line x1="372" y1="262" x2="608" y2="262" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="5 4" opacity=".75"/><line x1="372" y1="262" x2="608" y2="362" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="5 4" opacity=".75"/>
-    <rect x="59" y="133" width="154" height="58" rx="8" fill="#101d33" stroke="#60a5fa" stroke-width="1.3"/>
-    <text x="136" y="158" font-family="'Instrument Sans',system-ui,sans-serif" font-size="13" fill="#eef6ff" text-anchor="middle" font-weight="600">Fiber optic</text>
-    <text x="136" y="178" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" fill="#8ea9c9" text-anchor="middle">InternetService</text>
+  <defs><marker id="arr-rule" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L7,4 L0,7 Z" fill="#1d4ed8"/></marker></defs>
+  <rect width="760" height="480" fill="#faf9f5"/>
+  <text x="28" y="30" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" fill="#14171c" font-weight="700">Telco Churn Apriori Mining</text>
+  <text x="732" y="30" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5" fill="#505766" text-anchor="end">7,043 customers · 42 Boolean items</text>
+  <line x1="28" y1="46" x2="732" y2="46" stroke="#d8d4ca" stroke-width="1"/>
+  <text x="28" y="76" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#505766" font-weight="600">Antecedent conditions</text>
+      <rect x="28" y="94" width="186" height="64" fill="#ffffff" stroke="#d8d4ca" stroke-width="1"/>
+      <rect x="28" y="94" width="3" height="64" fill="#1d4ed8"/>
+      <text x="42" y="121" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#14171c" font-weight="600">Fiber optic</text>
+      <text x="42" y="140" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.8" fill="#505766" >InternetService</text>
+    
+      <rect x="28" y="192" width="186" height="64" fill="#ffffff" stroke="#d8d4ca" stroke-width="1"/>
+      <rect x="28" y="192" width="3" height="64" fill="#1d4ed8"/>
+      <text x="42" y="219" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#14171c" font-weight="600">Tenure 0–12m</text>
+      <text x="42" y="238" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.8" fill="#505766" >Early lifecycle</text>
+    
+      <rect x="28" y="290" width="186" height="64" fill="#ffffff" stroke="#d8d4ca" stroke-width="1"/>
+      <rect x="28" y="290" width="3" height="64" fill="#1d4ed8"/>
+      <text x="42" y="317" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#14171c" font-weight="600">Electronic check</text>
+      <text x="42" y="336" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.8" fill="#505766" >PaymentMethod</text>
+    
+    <path d="M214,126 C254,126 250,224 286,224" fill="none" stroke="#93b4f5" stroke-width="1.8"/>
+    <path d="M214,224 L286,224" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    <path d="M214,322 C254,322 250,224 286,224" fill="none" stroke="#93b4f5" stroke-width="1.8"/>
   
-    <rect x="59" y="233" width="154" height="58" rx="8" fill="#101d33" stroke="#60a5fa" stroke-width="1.3"/>
-    <text x="136" y="258" font-family="'Instrument Sans',system-ui,sans-serif" font-size="13" fill="#eef6ff" text-anchor="middle" font-weight="600">Tenure 0–12m</text>
-    <text x="136" y="278" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" fill="#8ea9c9" text-anchor="middle">Early lifecycle</text>
+    <rect x="286" y="132" width="166" height="184" fill="#f2f0e8" stroke="#9e9a8f" stroke-width="1"/>
+    <rect x="286" y="132" width="166" height="2.5" fill="#14171c"/>
+    <text x="369" y="162" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#14171c" text-anchor="middle" font-weight="700">Apriori Engine</text>
+    <line x1="304" y1="176" x2="434" y2="176" stroke="#d8d4ca" stroke-width="1"/>
+    <text x="369" y="204" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="16" fill="#14171c" text-anchor="middle" font-weight="500">11,604</text>
+    <text x="369" y="221" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" fill="#505766" text-anchor="middle">frequent itemsets</text>
+    <text x="369" y="254" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" fill="#1d4ed8" text-anchor="middle" font-weight="500">→ 261 rules</text>
+    <text x="369" y="271" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8" fill="#505766" text-anchor="middle">non-redundant</text>
+    <text x="369" y="300" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" fill="#505766" text-anchor="middle">supp ≥ 0.05 · lift ≥ 1.5</text>
+  <line x1="452" y1="224" x2="504" y2="224" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-rule)"/>
+    <rect x="508" y="94" width="224" height="58" fill="#dce7fc" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="524" y="114" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" fill="#1d4ed8" font-weight="600">Target consequent</text>
+    <text x="524" y="137" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14.5" fill="#14171c" font-weight="500">{Churn = Yes}</text>
+
+    <rect x="508" y="152" width="224" height="202" fill="#ffffff" stroke="#d8d4ca" stroke-width="1"/>
+    <text x="524" y="178" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#505766" >Support</text>
+    <text x="716" y="180" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15.5" fill="#14171c" text-anchor="end" font-weight="500">9.16%</text>
+    <text x="524" y="200" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#505766" >645 / 7,043 customers</text>
+    <line x1="524" y1="218" x2="716" y2="218" stroke="#e8e5dc" stroke-width="1"/>
+
+    <text x="524" y="244" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#505766" >Confidence</text>
+    <text x="716" y="246" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15.5" fill="#1d4ed8" text-anchor="end" font-weight="500">69.88%</text>
+    <text x="524" y="266" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#505766" >645 / 923 matching</text>
+    <line x1="524" y1="284" x2="716" y2="284" stroke="#e8e5dc" stroke-width="1"/>
+
+    <text x="524" y="310" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#505766" >Lift</text>
+    <text x="716" y="312" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="15.5" fill="#1d4ed8" text-anchor="end" font-weight="500">2.63×</text>
+    <text x="524" y="332" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9.5" fill="#505766" >vs. 26.5% churn base</text>
   
-    <rect x="59" y="333" width="154" height="58" rx="8" fill="#101d33" stroke="#60a5fa" stroke-width="1.3"/>
-    <text x="136" y="358" font-family="'Instrument Sans',system-ui,sans-serif" font-size="13" fill="#eef6ff" text-anchor="middle" font-weight="600">Electronic check</text>
-    <text x="136" y="378" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" fill="#8ea9c9" text-anchor="middle">PaymentMethod</text>
+    <line x1="28" y1="386" x2="732" y2="386" stroke="#d8d4ca" stroke-width="1"/>
+    <text x="28" y="412" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" fill="#14171c" font-weight="600">Sensitivity check:</text>
+    <text x="138" y="412" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10" fill="#505766" >Support ≥ 0.10 → 3,717 itemsets → 137 non-redundant rules</text>
+    <text x="28" y="436" font-family="'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#505766" >Observational co-occurrence across 7,043 accounts (not causal) · SHA256-verified notebooks 01–03.</text>
   
-    <rect x="288" y="224" width="168" height="76" rx="12" fill="#162a45" stroke="#5eead4" stroke-width="2"/>
-    <text x="372" y="258" font-family="'Instrument Sans',system-ui,sans-serif" font-size="15" fill="#eef6ff" text-anchor="middle" font-weight="600">Apriori Engine</text>
-    <text x="372" y="278" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" fill="#5eead4" text-anchor="middle">42 Boolean items</text>
-  
-    <rect x="531" y="133" width="154" height="58" rx="8" fill="#101d33" stroke="#a6d2ff" stroke-width="1.3"/>
-    <text x="608" y="158" font-family="'Instrument Sans',system-ui,sans-serif" font-size="13" fill="#eef6ff" text-anchor="middle" font-weight="600">Support 9.16%</text>
-    <text x="608" y="178" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" fill="#8ea9c9" text-anchor="middle">645 / 7,043 cust.</text>
-  
-    <rect x="531" y="233" width="154" height="58" rx="8" fill="#101d33" stroke="#a6d2ff" stroke-width="1.3"/>
-    <text x="608" y="258" font-family="'Instrument Sans',system-ui,sans-serif" font-size="13" fill="#eef6ff" text-anchor="middle" font-weight="600">Confidence 69.9%</text>
-    <text x="608" y="278" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" fill="#8ea9c9" text-anchor="middle">645 / 923 match</text>
-  
-    <rect x="531" y="333" width="154" height="58" rx="8" fill="#101d33" stroke="#a6d2ff" stroke-width="1.3"/>
-    <text x="608" y="358" font-family="'Instrument Sans',system-ui,sans-serif" font-size="13" fill="#eef6ff" text-anchor="middle" font-weight="600">Lift 2.63×</text>
-    <text x="608" y="378" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" fill="#8ea9c9" text-anchor="middle">261 filtered rules</text>
-  <rect x="32" y="424" width="696" height="34" rx="6" fill="#0b1424" stroke="#233754"/>
-  <text x="48" y="445" font-family="'Instrument Sans',system-ui,sans-serif" font-size="11" fill="#9ab2ce" >RULE MINING: 7,043 Customers × 42 Boolean Items → 11,604 Frequent Itemsets → 261 Non-Redundant Rules (Churn=Yes)</text>
 </svg>

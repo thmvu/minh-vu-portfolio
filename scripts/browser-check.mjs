@@ -47,6 +47,26 @@ try {
     }
   });
 
+  await check('interactive vision comparison switches cleanly between Traffic ITS Pro and VSL', async () => {
+    assert.equal(await page.locator('[data-compare="traffic"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-compare="vsl"]').getAttribute('aria-pressed'), 'false');
+    assert.match(await page.locator('#compare-item-title').innerText(), /Traffic Monitor/);
+    assert.match(await page.locator('#compare-image').getAttribute('src'), /traffic\.svg$/);
+    assert.equal(await page.locator('#compare-primary-link').getAttribute('href'), 'project.html?project=traffic');
+
+    await page.locator('[data-compare="vsl"]').click();
+    assert.equal(await page.locator('[data-compare="vsl"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-compare="traffic"]').getAttribute('aria-pressed'), 'false');
+    assert.match(await page.locator('#compare-item-title').innerText(), /Vietnamese Sign Language/);
+    assert.match(await page.locator('#compare-image').getAttribute('src'), /vsl\.svg$/);
+    assert.equal(await page.locator('#compare-primary-link').getAttribute('href'), 'project.html?project=vsl');
+    assert.equal(await page.locator('#compare-secondary-link').getAttribute('href'), 'project.html?project=traffic');
+
+    await page.locator('[data-compare="traffic"]').click();
+    assert.equal(await page.locator('[data-compare="traffic"]').getAttribute('aria-pressed'), 'true');
+    assert.match(await page.locator('#compare-image').getAttribute('src'), /traffic\.svg$/);
+  });
+
   await check('language persists, rich case study tables/pipelines and credits stay accurate', async () => {
     await page.locator('#language').click();
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
@@ -144,24 +164,61 @@ try {
     assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'), 'false');
   });
 
-  await check('narrow screens and enlarged text keep hero controls in the document', async () => {
+  await check('narrow screens and enlarged text keep opening cover and 3D hand controls in the document', async () => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.goto(base);
     await page.locator('.project-card').last().waitFor();
     await page.evaluate(() => {
-      for (const el of document.querySelectorAll('h1,.hero-copy p,.hero-copy a,.art-bottom p,.art-metadata')) {
+      for (const el of document.querySelectorAll('h1,.manifest-context,.ts-manifest .ts-button,.manifest-hand-meta,.hand-readout code')) {
         el.style.fontSize = `${parseFloat(getComputedStyle(el).fontSize) * 2}px`;
       }
     });
-    const bounds = await page.evaluate(() => {
-      const hero = document.querySelector('.hero').getBoundingClientRect();
-      const art = document.querySelector('.hero-art').getBoundingClientRect();
-      const reset = document.querySelector('#reset-camera').getBoundingClientRect();
-      return { hero: hero.bottom, art: art.bottom, reset: reset.bottom, overflow: document.documentElement.scrollWidth > innerWidth };
+    const beforeActivate = await page.evaluate(() => {
+      const cover = document.querySelector('#top').getBoundingClientRect();
+      const title = document.querySelector('#top h1').getBoundingClientRect();
+      const cta = document.querySelector('#top .ts-button').getBoundingClientRect();
+      const stage = document.querySelector('#hand-stage').getBoundingClientRect();
+      const activate = document.querySelector('#activate-3d').getBoundingClientRect();
+      return {
+        coverBottom: cover.bottom,
+        titleBottom: title.bottom,
+        ctaBottom: cta.bottom,
+        stageBottom: stage.bottom,
+        activateBottom: activate.bottom,
+        activateHeight: activate.height,
+        overflow: document.documentElement.scrollWidth > innerWidth
+      };
     });
-    assert.ok(bounds.hero >= bounds.art - 1);
-    assert.ok(bounds.hero >= bounds.reset - 1);
-    assert.equal(bounds.overflow, false);
+    assert.ok(beforeActivate.coverBottom >= beforeActivate.titleBottom - 1);
+    assert.ok(beforeActivate.coverBottom >= beforeActivate.ctaBottom - 1);
+    assert.ok(beforeActivate.coverBottom >= beforeActivate.stageBottom - 1);
+    assert.ok(beforeActivate.activateHeight > 0);
+    assert.ok(beforeActivate.coverBottom >= beforeActivate.activateBottom - 1);
+    assert.equal(beforeActivate.overflow, false);
+
+    await page.locator('#activate-3d').click();
+    await page.locator('#hand-stage[data-ready]').waitFor();
+    const afterActivate = await page.evaluate(() => {
+      const cover = document.querySelector('#top').getBoundingClientRect();
+      const stage = document.querySelector('#hand-stage').getBoundingClientRect();
+      const reset = document.querySelector('#reset-camera').getBoundingClientRect();
+      const motion = document.querySelector('#motion-toggle').getBoundingClientRect();
+      return {
+        coverBottom: cover.bottom,
+        stageBottom: stage.bottom,
+        resetBottom: reset.bottom,
+        resetHeight: reset.height,
+        motionBottom: motion.bottom,
+        motionHeight: motion.height,
+        overflow: document.documentElement.scrollWidth > innerWidth
+      };
+    });
+    assert.ok(afterActivate.resetHeight > 0);
+    assert.ok(afterActivate.motionHeight > 0);
+    assert.ok(afterActivate.coverBottom >= afterActivate.stageBottom - 1);
+    assert.ok(afterActivate.coverBottom >= afterActivate.resetBottom - 1);
+    assert.ok(afterActivate.coverBottom >= afterActivate.motionBottom - 1);
+    assert.equal(afterActivate.overflow, false);
   });
 
   await check('reduced motion preserves a visible static hand, sticky header backdrop, and opt-in 3D', async () => {
@@ -184,6 +241,7 @@ try {
     }));
     await p.locator('#activate-3d').click();
     await p.locator('#hand-stage[data-ready]').waitFor();
+    await p.locator('#hand-stage').scrollIntoViewIfNeeded();
     const box = await p.locator('#hand-stage').boundingBox();
     const beforeMove = await p.locator('#hud-angles').innerText();
     await p.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.25);
